@@ -1,0 +1,39 @@
+{
+  "name": "whoop-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Unofficial read-only WHOOP connector for Claude, self-hosted on Cloudflare Workers.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "cloudflare": {
+    "bindings": {
+      "WHOOP_CLIENT_ID": {
+        "description": "Client ID of the app you created at [developer.whoop.com](https://developer-dashboard.whoop.com)."
+      },
+      "WHOOP_CLIENT_SECRET": {
+        "description": "Client Secret of the same WHOOP app. It also derives the key that encrypts your WHOOP tokens."
+      }
+    }
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

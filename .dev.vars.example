@@ -1,0 +1,4 @@
+# The Deploy to Cloudflare button asks for each value listed here.
+# OWNER_WHOOP_ID is left out on purpose: you learn it from your first sign-in.
+WHOOP_CLIENT_ID=
+WHOOP_CLIENT_SECRET=

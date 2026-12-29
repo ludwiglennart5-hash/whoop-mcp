@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whoop-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Required by workers-oauth-provider before it will fetch client metadata documents.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Smaller code starts faster, and the free plan allows only 10 ms of CPU time per request.
+  "minify": true,
+  "keep_names": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  // Without this, a redeploy deletes variables added in the dashboard, such as OWNER_WHOOP_ID.
+  "keep_vars": true,
+  // No id: Wrangler and the Deploy button create the namespace.
+  "kv_namespaces": [{ "binding": "OAUTH_KV","id": "d2a4e31268024c9882619c05cebdf96a" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "TOKEN_STORE", "class_name": "TokenStore" },
+      { "name": "TOOL_RUNNER", "class_name": "ToolRunner" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TokenStore"] },
+    { "tag": "v2", "new_sqlite_classes": ["ToolRunner"] }
+  ],
+  // Off on purpose: request logs would record the login codes in callback URLs.
+  "observability": { "enabled": false }
+}
